@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos Arcadas — Ecrãs</title>
+<style>
+  :root{
+    --bg:#eef0f3; --ink:#1d2330; --muted:#6b7280; --line:#d9dde3; --card:#fff;
+    --accent:#b5542d; --accent-soft:#f6e6de;
+    --s1:#e5e7eb; --s2:#fde68a; --s3:#bbf7d0; --s4:#d1d5db;
+    --note:#c2410c; --note-bg:#fff1e6; --off:#9ca3af;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{padding:24px 16px 8px;max-width:1200px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:22px}
+  .lead{color:var(--muted);margin:0}
+  section{max-width:1200px;margin:0 auto;padding:16px}
+  h2{font-size:18px;margin:24px 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .shot{display:flex;flex-direction:column;gap:8px}
+  .cap{font-weight:600}
+  .cap small{display:block;font-weight:400;color:var(--muted);max-width:330px}
+
+  /* iPhone */
+  .phone{width:330px;height:660px;background:#111;border-radius:44px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .screen{background:#f7f7f8;border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .bar{padding:18px 16px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+  .bar .t{font-weight:700;font-size:17px}
+  .bar .s{color:var(--muted);font-size:12px}
+  .body{flex:1;overflow:hidden;padding:12px}
+  .foot{padding:12px;background:var(--card);border-top:1px solid var(--line)}
+  .btn{display:block;width:100%;padding:13px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-align:center}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mesa{background:var(--card);border:1px solid var(--line);border-radius:14px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  .mesa small{font-size:10px;font-weight:500;color:var(--muted)}
+  .mesa.open{background:var(--accent-soft);border-color:var(--accent)}
+  .mesa.open small{color:var(--accent)}
+  .tabs{display:flex;background:#e9eaee;border-radius:10px;padding:3px;margin-bottom:10px}
+  .tabs span{flex:1;text-align:center;padding:7px;border-radius:8px;font-weight:600;color:var(--muted)}
+  .tabs span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .item .top{display:flex;justify-content:space-between;align-items:center}
+  .item .n{font-weight:600}
+  .item .d{font-size:12px;color:var(--muted)}
+  .item.off{opacity:.5}
+  .step{display:flex;align-items:center;gap:8px}
+  .step b{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff}
+  .step b.plus{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .step b.dis{background:#eee;color:#bbb;border-color:#eee}
+  .step i{font-style:normal;font-weight:700;min-width:14px;text-align:center}
+  .fmt{display:flex;gap:6px;margin-top:8px}
+  .fmt span{flex:1;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+  .fmt span.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .fmt span em{font-style:normal;color:var(--muted);font-size:11px}
+  .addnote{font-size:12px;color:var(--accent);margin-top:6px;font-weight:600}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3730a3;font-weight:600}
+  .pill.out{background:#fee2e2;color:#991b1b}
+  .pill.low{background:#fef3c7;color:#92400e}
+  .summary{font-size:13px}
+  .summary div{display:flex;justify-content:space-between;padding:3px 0}
+  .note{color:var(--note);background:var(--note-bg);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:16px;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chips span{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px}
+  .chips span.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .input{border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted);margin-bottom:12px}
+
+  /* iPad */
+  .tablet{width:100%;max-width:1100px;background:#111;border-radius:30px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .tscreen{background:#f7f7f8;border-radius:18px;overflow:hidden;display:flex;min-height:560px}
+  .side{width:150px;background:var(--card);border-right:1px solid var(--line);padding:16px 10px;flex-shrink:0}
+  .side .logo{font-weight:800;margin:0 6px 16px}
+  .side div.nav{padding:10px;border-radius:10px;margin-bottom:4px;font-weight:600;color:var(--muted)}
+  .side div.nav.on{background:var(--accent-soft);color:var(--accent)}
+  .main{flex:1;padding:16px 18px;overflow:auto;min-width:0}
+  .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap}
+  .mh .t{font-size:20px;font-weight:700}
+  .tickets{display:flex;gap:12px;align-items:stretch}
+  .ticket{flex:1;min-width:150px;background:#fffdf7;border:1px solid #e8e2cf;border-radius:4px;padding:12px;box-shadow:0 2px 4px rgba(0,0,0,.06);display:flex;flex-direction:column;background-image:repeating-linear-gradient(#fffdf7 0 27px,#f1ecdc 27px 28px)}
+  .ticket .mt{font-size:26px;font-weight:800}
+  .ticket .meta{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .ticket .l{font-size:15px;margin:3px 0}
+  .ticket .l b{font-weight:800}
+  .ticket .st{margin-top:auto;padding-top:10px}
+  .ticket .state{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;display:inline-block;margin-bottom:8px}
+  .ticket .act{display:block;text-align:center;padding:10px;border-radius:10px;font-weight:700;background:var(--ink);color:#fff}
+  .more{width:110px;flex-shrink:0;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-weight:700;text-align:center}
+  .more b{font-size:28px;color:var(--ink)}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+  th{background:#f3f4f6;font-size:12px;color:var(--muted);font-weight:600}
+  .field{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;min-width:60px}
+  .field.price{min-width:74px;text-align:right}
+  .tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#f3f4f6;font-weight:600}
+  .tag.d{background:#e0f2fe;color:#075985}.tag.l{background:#ede9fe;color:#5b21b6}.tag.dom{background:#fce7f3;color:#9d174d}
+  .switch{display:inline-block;width:34px;height:20px;border-radius:99px;background:#22c55e;position:relative}
+  .switch::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .switch.offs{background:#d1d5db}.switch.offs::after{left:2px;right:auto}
+  .small-btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:13px}
+  .small-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .split{display:flex;gap:16px;flex-wrap:wrap}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;flex:1;min-width:260px}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:2px solid var(--ink);margin-top:8px;padding-top:8px}
+  .paper{background:#fff;width:300px;aspect-ratio:210/297;margin:0 auto;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:26px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:Georgia,serif}
+  .paper .h{font-size:11px;letter-spacing:3px;color:var(--muted)}
+  .paper .big{font-size:24px;margin:6px 0 2px}
+  .paper hr{width:60%;border:0;border-top:1px solid #ccc;margin:12px 0}
+  .paper .dish{font-size:16px;margin:5px 0}
+  .paper .price{font-size:20px;margin-top:auto}
+  .paper .inc{font-size:11px;color:var(--muted)}
+  .tpl{display:flex;gap:8px;margin:8px 0 12px}
+  .tpl span{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px}
+  .tpl span.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+  .seg{display:flex;background:#e9eaee;border-radius:10px;padding:3px}
+  .seg span{padding:6px 14px;border-radius:8px;font-weight:600;color:var(--muted)}
+  .seg span.on{background:#fff;color:var(--ink)}
+  .warn{font-size:12px;color:var(--muted);margin-top:8px}
+  @media (max-width:700px){
+    .side{display:none}
+    .tickets{flex-wrap:wrap}
+    .ticket{min-width:45%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pedidos Arcadas — ecrãs da app</h1>
+  <p class="lead">Rascunho simples para confirmar a ideia. Nomes, quantidades e preços são de exemplo.</p>
+</header>
+
+<!-- ============ iPHONE ============ -->
+<section>
+  <h2>iPhone — Sala</h2>
+  <p class="sub">Só serve para fazer pedidos. Tudo grande, para usar com uma mão.</p>
+
+  <div class="row">
+
+    <!-- 1 Mesas -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesas</div><div class="s">Quarta, 9 dez · Diárias + Lista</div></div>
+        <div class="body">
+          <div class="grid">
+            <div class="mesa">1</div><div class="mesa open">2<small>aberta</small></div><div class="mesa">3</div>
+            <div class="mesa">4</div><div class="mesa open">5<small>aberta</small></div><div class="mesa">6</div>
+            <div class="mesa open">7<small>aberta</small></div><div class="mesa">8</div><div class="mesa">9</div>
+            <div class="mesa">10</div><div class="mesa">11</div><div class="mesa">12</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">1. Escolher a mesa<small>As mesas com conta aberta aparecem destacadas.</small></div>
+    </div>
+
+    <!-- 2 Novo pedido Diárias -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7 · Novo pedido</div><div class="s">Diária 9,50 € · inclui sopa, prato, bebida e café</div></div>
+        <div class="body">
+          <div class="tabs"><span class="on">Diárias</span><span>Lista</span></div>
+          <div class="item"><div class="top"><div><div class="n">Frango assado</div><span class="pill">restam 12</span></div><div class="step"><b>−</b><i>1</i><b class="plus">+</b></div></div></div>
+          <div class="item"><div class="top"><div><div class="n">Panados</div><span class="pill">restam 9</span></div><div class="step"><b>−</b><i>2</i><b class="plus">+</b></div></div>
+            <div class="addnote">+ Adicionar nota</div></div>
+          <div class="item"><div class="top"><div><div class="n">Filetes de pescada</div><span class="pill low">restam 2</span></div><div class="step"><b>−</b><i>1</i><b class="plus">+</b></div></div></div>
+          <div class="item off"><div class="top"><div><div class="n">Peru estufado</div><span class="pill out">esgotado</span></div><div class="step"><b class="dis">−</b><i>0</i><b class="dis">+</b></div></div></div>
+        </div>
+        <div class="foot"><div class="btn">Ver pedido (4) →</div></div>
+      </div></div>
+      <div class="cap">2. Diárias<small>As doses que restam atualizam sozinhas. Esgotado = não deixa pedir.</small></div>
+    </div>
+
+    <!-- 3 Novo pedido Lista -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7 · Novo pedido</div><div class="s">Lista</div></div>
+        <div class="body">
+          <div class="tabs"><span>Diárias</span><span class="on">Lista</span></div>
+          <div class="item"><div class="top"><div class="n">Francesinha</div><div class="step"><b>−</b><i>0</i><b class="plus">+</b></div></div>
+            <div class="d">Dose · 1 pessoa</div></div>
+          <div class="item"><div class="top"><div class="n">Bacalhau à casa</div></div>
+            <div class="fmt"><span class="sel">Meia <em>1 pess.</em> <b>×1</b></span><span>Dose <em>2 pess.</em> <b>×0</b></span></div>
+            <div class="addnote">+ Adicionar nota</div></div>
+          <div class="item"><div class="top"><div><div class="n">Picanha</div><span class="pill low">restam 1 porção</span></div></div>
+            <div class="fmt"><span>Meia <em>1 pess.</em> <b>×0</b></span><span style="opacity:.4">Dose <em>sem porções</em></span></div></div>
+          <div class="item"><div class="top"><div class="n">Naco</div></div>
+            <div class="fmt"><span>Meia <em>1 pess.</em> <b>×0</b></span><span>Dose <em>2 pess.</em> <b>×0</b></span></div></div>
+        </div>
+        <div class="foot"><div class="btn">Ver pedido (5) →</div></div>
+      </div></div>
+      <div class="cap">3. Lista<small>Tocar em "Meia" ou "Dose". Se só resta 1 porção, a dose fica bloqueada. Ao domingo aparece "Domingo" em vez de "Diárias".</small></div>
+    </div>
+
+    <!-- 3b Bebida da diária -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7 · Novo pedido</div><div class="s">Diárias</div></div>
+        <div class="body"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div style="font-weight:700;font-size:16px">Bebida para 1× Panados?</div>
+          <div class="d" style="margin-top:2px">Incluídas na diária</div>
+          <div class="chips"><span>Vinho verde branco</span><span>Vinho verde tinto</span><span>Maduro branco</span><span>Maduro tinto</span><span class="sel">Água 1,5 L</span><span>Água 0,5 L</span><span>Super Bock 0,33</span><span>Sagres 0,33</span><span>Mini</span><span>Cergal 1 L</span><span>Sumo</span></div>
+          <div class="d">Extra (pagas à parte)</div>
+          <div class="chips"><span style="color:var(--muted)">Vinho de rótulo…</span><span style="color:var(--muted)">Cerveja preta</span><span style="color:var(--muted)">Bohemia 1906</span></div>
+          <div class="btn">Confirmar</div>
+          <div class="btn ghost" style="margin-top:8px">Sem bebida</div>
+        </div>
+      </div></div>
+      <div class="cap">3b. Bebida da diária<small>Abre sozinho quando adicionas uma diária. As incluídas aparecem primeiro.</small></div>
+    </div>
+
+    <!-- 3c Conta da mesa -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7</div><div class="s">4 diárias · a conta faz-se sozinha</div></div>
+        <div class="body">
+          <div class="item" style="display:flex;justify-content:space-around;text-align:center;font-size:12px">
+            <div><b style="font-size:17px">4/4</b><br>bebidas</div><div><b style="font-size:17px">4/4</b><br>sopas</div><div><b style="font-size:17px">4/4</b><br>cafés</div>
+          </div>
+          <div class="item">
+            <div class="top"><div class="n">Cafés</div><div class="step"><b>−</b><i>5</i><b class="plus">+</b></div></div>
+            <div class="d">4 incluídos · <span style="color:var(--note);font-weight:700">1 extra</span></div>
+          </div>
+          <div class="item">
+            <div class="top"><div class="n">Sopa do dia</div><div class="step"><b>−</b><i>4</i><b class="plus">+</b></div></div>
+            <div class="d">4 incluídas</div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+            <div class="item" style="text-align:center;font-weight:600;margin:0">+ Pratos</div>
+            <div class="item" style="text-align:center;font-weight:600;margin:0">+ Bebidas</div>
+            <div class="item" style="text-align:center;font-weight:600;margin:0">+ Sobremesas</div>
+            <div class="item" style="text-align:center;font-weight:600;margin:0">Ver conta</div>
+          </div>
+        </div>
+        <div class="foot"><div class="btn">Enviar (só conta)</div></div>
+      </div></div>
+      <div class="cap">3c. Cafés, sopas e extras<small>5 cafés com 4 diárias → 4 incluídos e 1 extra, sem fazeres contas. Isto não vai para a cozinha.</small></div>
+    </div>
+
+    <!-- 4 Nota -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7 · Novo pedido</div><div class="s">Diárias</div></div>
+        <div class="body"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div style="font-weight:700;font-size:16px">Nota para 1× Panados</div>
+          <div class="chips"><span class="sel">sem arroz</span><span class="sel">com salada</span><span>sem batata</span><span>bem passado</span></div>
+          <div class="input">Escrever nota…</div>
+          <div class="btn">Guardar nota</div>
+          <div class="warn">Fica numa linha à parte: "1× Panados — sem arroz, com salada".</div>
+        </div>
+      </div></div>
+      <div class="cap">4. Nota num prato<small>Botões rápidos + texto livre.</small></div>
+    </div>
+
+    <!-- 5 Resumo -->
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="bar"><div class="t">Mesa 7 · Confirmar</div><div class="s">Verifica antes de enviar</div></div>
+        <div class="body">
+          <div class="item summary">
+            <div><span>1× Frango assado</span></div>
+            <div><span>1× Panados</span></div>
+            <div><span>1× Panados <span class="note">sem arroz, com salada</span></span></div>
+            <div><span>1× Filetes de pescada</span></div>
+            <div><span>1× Bacalhau à casa · meia</span></div>
+          </div>
+          <div class="d" style="padding:4px">Podes editar ou cancelar enquanto a cozinha não começar.</div>
+        </div>
+        <div class="foot"><div class="btn">Enviar para a cozinha</div><div class="btn ghost" style="margin-top:8px">Voltar</div></div>
+      </div></div>
+      <div class="cap">5. Enviar<small>Ao enviar, o pedido aparece logo no iPad.</small></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ iPAD ============ -->
+<section>
+  <h2>iPad — Cozinha (administrador)</h2>
+  <p class="sub">Na horizontal. Pedidos, mesas e Gestão (ementa, preços, pratos do dia, impressão). No PC abre-se a mesma coisa.</p>
+
+  <!-- A Pedidos -->
+  <div class="shot" style="margin-bottom:28px">
+    <div class="tablet"><div class="tscreen">
+      <div class="side"><div class="logo">Arcadas</div><div class="nav on">Pedidos</div><div class="nav">Mesas</div><div class="nav">Hoje</div><div class="nav">Ementa</div><div class="nav">Impressão</div></div>
+      <div class="main">
+        <div class="mh"><div class="t">Pedidos</div><div class="d" style="color:var(--muted)">8 em curso · por ordem de chegada</div></div>
+        <div class="tickets">
+          <div class="ticket"><div class="mt">Mesa 2</div><div class="meta">#14 · 12:41</div>
+            <div class="l"><b>2×</b> Frango assado</div><div class="l"><b>1×</b> Filetes</div>
+            <div class="st"><span class="state" style="background:var(--s3)">Pronto</span><span class="act">Entregue ✓</span></div></div>
+          <div class="ticket"><div class="mt">Mesa 5</div><div class="meta">#15 · 12:44</div>
+            <div class="l"><b>1×</b> Francesinha</div><div class="l"><b>1×</b> Picanha · <b>dose</b></div>
+            <div class="st"><span class="state" style="background:var(--s2)">Em preparação</span><span class="act">Pronto →</span></div></div>
+          <div class="ticket"><div class="mt">Mesa 7</div><div class="meta">#16 · 12:47</div>
+            <div class="l"><b>1×</b> Frango assado</div><div class="l"><b>1×</b> Panados</div>
+            <div class="l"><b>1×</b> Panados</div><div><span class="note">sem arroz, com salada</span></div>
+            <div class="l"><b>1×</b> Filetes</div><div class="l"><b>1×</b> Bac. à casa · <b>meia</b></div>
+            <div class="st"><span class="state" style="background:var(--s1)">Por começar</span><span class="act">Começar →</span></div></div>
+          <div class="ticket"><div class="mt">Mesa 3</div><div class="meta">#17 · 12:49</div>
+            <div class="l"><b>3×</b> Panados</div>
+            <div class="st"><span class="state" style="background:var(--s1)">Por começar</span><span class="act">Começar →</span></div></div>
+          <div class="ticket"><div class="mt">Mesa 9</div><div class="meta">#18 · 12:51</div>
+            <div class="l"><b>2×</b> Naco · <b>meia</b></div><div><span class="note">bem passado</span></div>
+            <div class="st"><span class="state" style="background:var(--s1)">Por começar</span><span class="act">Começar →</span></div></div>
+          <div class="more"><b>+3</b>pedidos<br>a seguir</div>
+        </div>
+        <div class="legend"><span style="--c:var(--s1)">Por começar</span><span style="--c:var(--s2)">Em preparação</span><span style="--c:var(--s3)">Pronto</span><span>Entregue sai da fila</span></div>
+      </div>
+    </div></div>
+    <div class="cap">A. Pedidos<small style="max-width:none">Só comida. Bebidas, sopas, cafés e sobremesas não aparecem aqui. Cartões tipo talão, 5 de cada vez e "+3" para os seguintes. Um toque avança o estado. As notas aparecem a laranja.</small></div>
+  </div>
+
+  <!-- B Mesa -->
+  <div class="shot" style="margin-bottom:28px">
+    <div class="tablet"><div class="tscreen">
+      <div class="side"><div class="logo">Arcadas</div><div class="nav">Pedidos</div><div class="nav on">Mesas</div><div class="nav">Hoje</div><div class="nav">Ementa</div><div class="nav">Impressão</div></div>
+      <div class="main">
+        <div class="split">
+          <div class="panel" style="flex:0 0 260px;min-width:220px">
+            <div style="font-weight:700;margin-bottom:10px">Mesas</div>
+            <div class="grid">
+              <div class="mesa">1</div><div class="mesa open">2</div><div class="mesa">3</div>
+              <div class="mesa">4</div><div class="mesa open">5</div><div class="mesa">6</div>
+              <div class="mesa open" style="outline:3px solid var(--accent)">7</div><div class="mesa">8</div><div class="mesa">9</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="mh"><div class="t">Mesa 7</div><div class="d" style="color:var(--muted)">aberta às 12:40 · 3 pedidos</div></div>
+            <div class="summary">
+              <div style="font-weight:700;color:var(--muted);font-size:12px">PRATOS</div>
+              <div><span>4× Diária</span><span>38,00 €</span></div>
+              <div style="color:var(--muted);font-size:12px;padding-left:12px">Frango assado, Panados ×2 (1 sem arroz, com salada), Filetes</div>
+              <div><span>1× Bacalhau à casa · meia</span><span>11,00 €</span></div>
+              <div style="font-weight:700;color:var(--muted);font-size:12px;margin-top:8px">INCLUÍDO NAS DIÁRIAS</div>
+              <div style="color:var(--muted)"><span>2× Água 1,5 L · 1× Vinho verde tinto · 1× Sumo</span><span>0,00 €</span></div>
+              <div style="color:var(--muted)"><span>4× Sopa · 4× Café</span><span>0,00 €</span></div>
+              <div style="font-weight:700;color:var(--muted);font-size:12px;margin-top:8px">EXTRA</div>
+              <div><span>1× Café</span><span>0,80 €</span></div>
+              <div><span>1× Bohemia 1906</span><span>2,50 €</span></div>
+              <div><span>2× Leite-creme</span><span>6,00 €</span></div>
+            </div>
+            <div class="total"><span>Total</span><span>58,30 €</span></div>
+            <div class="warn">Total informativo. A fatura sai do programa de faturação.</div>
+            <div style="margin-top:14px;display:flex;gap:8px"><span class="small-btn">Fechar mesa</span><span class="small-btn ghost">Ver pedidos</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="cap">B. Mesas<small style="max-width:none">Quando o cliente vai pagar: tocas no número e vês os pratos, o que entrou nas diárias, os extras e o total.</small></div>
+  </div>
+
+  <!-- C Hoje -->
+  <div class="shot" style="margin-bottom:28px">
+    <div class="tablet"><div class="tscreen">
+      <div class="side"><div class="logo">Arcadas</div><div class="nav">Pedidos</div><div class="nav">Mesas</div><div class="nav on">Hoje</div><div class="nav">Ementa</div><div class="nav">Impressão</div></div>
+      <div class="main">
+        <div class="mh"><div class="t">Hoje · quarta, 9 dez</div><span class="small-btn">+ Adicionar diária</span></div>
+        <table>
+          <tr><th>Diárias de hoje</th><th>Doses no início</th><th>Restam</th><th></th></tr>
+          <tr><td>Frango assado</td><td><span class="field">15</span></td><td>12</td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+          <tr><td>Panados</td><td><span class="field">14</span></td><td>9</td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+          <tr><td>Filetes de pescada</td><td><span class="field">8</span></td><td><span class="pill low">2</span></td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+          <tr><td>Peru estufado</td><td><span class="field">7</span></td><td><span class="pill out">0</span></td><td><span class="small-btn ghost">Repor</span></td></tr>
+        </table>
+        <div style="height:14px"></div>
+        <table>
+          <tr><th>Sobremesas de hoje</th><th>Fatias / doses</th><th>Restam</th><th></th></tr>
+          <tr><td>Leite-creme (caseiro)</td><td><span class="field">10</span></td><td>6</td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+          <tr><td>Bolo de bolacha</td><td><span class="field">8</span></td><td><span class="pill low">2</span></td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+          <tr><td>Mousse de chocolate</td><td><span class="field">6</span></td><td>6</td><td><span class="small-btn ghost">Esgotado</span></td></tr>
+        </table>
+        <div style="height:14px"></div>
+        <table>
+          <tr><th>Lista de hoje</th><th>Disponível</th><th>Limite de porções</th></tr>
+          <tr><td>Francesinha</td><td><span class="switch"></span></td><td style="color:var(--muted)">sem limite</td></tr>
+          <tr><td>Bacalhau à casa</td><td><span class="switch"></span></td><td style="color:var(--muted)">sem limite</td></tr>
+          <tr><td>Picanha</td><td><span class="switch"></span></td><td><span class="field">6</span> → restam 1</td></tr>
+          <tr><td>Costeletão</td><td><span class="switch offs"></span></td><td style="color:var(--muted)">esgotado</td></tr>
+        </table>
+      </div>
+    </div></div>
+    <div class="cap">C. Hoje (doses)<small style="max-width:none">De manhã escolhem-se as diárias e as doses. Mudar "7" aqui muda logo no iPhone. Na lista, desligar = esgotado.</small></div>
+  </div>
+
+  <!-- D Ementa -->
+  <div class="shot" style="margin-bottom:28px">
+    <div class="tablet"><div class="tscreen">
+      <div class="side"><div class="logo">Arcadas</div><div class="nav">Pedidos</div><div class="nav">Mesas</div><div class="nav">Hoje</div><div class="nav on">Ementa</div><div class="nav">Impressão</div></div>
+      <div class="main">
+        <div class="mh"><div class="t">Ementa</div>
+          <div style="display:flex;gap:8px;align-items:center"><div class="seg"><span class="on">Todos</span><span>Diárias</span><span>Lista</span><span>Domingo</span><span>Bebidas</span><span>Sobremesas</span></div><span class="small-btn">+ Novo prato</span></div></div>
+        <div class="panel" style="margin-bottom:12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <b>Diária</b><span>Preço <span class="field price">9,50 €</span></span><span>Inclui <span class="field" style="min-width:260px">sopa, prato, bebida e café</span></span>
+        </div>
+        <table>
+          <tr><th>Nome</th><th>Tipo</th><th>Meia dose</th><th>Dose</th><th>Na carta</th><th></th></tr>
+          <tr><td><span class="field">Francesinha</span></td><td><span class="tag l">Lista</span></td><td style="color:var(--off)">—</td><td><span class="field price">10,50 €</span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Bacalhau à casa</span></td><td><span class="tag l">Lista</span></td><td><span class="field price">11,00 €</span></td><td><span class="field price">20,00 €</span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Picanha</span></td><td><span class="tag l">Lista</span></td><td><span class="field price">12,00 €</span></td><td><span class="field price">22,00 €</span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Prego no prato</span></td><td><span class="tag l">Lista</span></td><td><span class="field price">8,00 €</span></td><td><span class="field price">14,00 €</span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Cozido à portuguesa</span></td><td><span class="tag dom">Domingo</span></td><td><span class="field price">12,00 €</span></td><td><span class="field price">22,00 €</span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Panados</span></td><td><span class="tag d">Diária</span></td><td style="color:var(--off)">—</td><td style="color:var(--muted)">preço da diária</td><td><span class="switch offs"></span></td><td>✎</td></tr>
+        </table>
+        <div style="height:14px"></div>
+        <table>
+          <tr><th>Bebida</th><th>Preço</th><th>Conta como bebida da diária</th><th>Na carta</th><th></th></tr>
+          <tr><td><span class="field">Vinho da casa verde tinto</span></td><td><span class="field price">6,00 €</span></td><td><span class="switch"></span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Água 1,5 L</span></td><td><span class="field price">2,00 €</span></td><td><span class="switch"></span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Cergal 1 L</span></td><td><span class="field price">3,00 €</span></td><td><span class="switch"></span></td><td><span class="switch"></span></td><td>✎</td></tr>
+          <tr><td><span class="field">Bohemia 1906</span></td><td><span class="field price">2,50 €</span></td><td><span class="switch offs"></span></td><td><span class="switch"></span></td><td>✎</td></tr>
+        </table>
+        <div class="warn">Nome e preços editam-se diretamente na linha. O lápis abre o resto: descrição, categoria, formatos e pessoas por formato.</div>
+      </div>
+    </div></div>
+    <div class="cap">D. Ementa<small style="max-width:none">Onde se mudam nomes e preços e se acrescentam pratos novos. Muda logo no iPhone e nas folhas impressas.</small></div>
+  </div>
+
+  <!-- E Impressão -->
+  <div class="shot" style="margin-bottom:28px">
+    <div class="tablet"><div class="tscreen">
+      <div class="side"><div class="logo">Arcadas</div><div class="nav">Pedidos</div><div class="nav">Mesas</div><div class="nav">Hoje</div><div class="nav">Ementa</div><div class="nav on">Impressão</div></div>
+      <div class="main">
+        <div class="split">
+          <div class="panel" style="flex:0 0 280px">
+            <div style="font-weight:700">O que imprimir</div>
+            <div class="seg" style="margin:8px 0 14px"><span class="on">Pratos do dia</span><span>Carta</span></div>
+            <div style="font-weight:700">Template</div>
+            <div class="tpl"><span class="sel">Clássico</span><span>Arcadas</span><span>Simples</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="small-btn">Imprimir</span><span class="small-btn ghost">Guardar PDF</span></div>
+            <div class="warn">Templates novos são criados no código e aparecem aqui para escolher.</div>
+          </div>
+          <div style="flex:1;display:flex;justify-content:center;padding:8px">
+            <div class="paper">
+              <div class="h">RESTAURANTE ARCADAS</div>
+              <div class="big">Pratos do Dia</div>
+              <div class="inc">quarta-feira, 9 de dezembro</div>
+              <hr>
+              <div class="dish">Frango assado</div>
+              <div class="dish">Panados</div>
+              <div class="dish">Filetes de pescada</div>
+              <div class="dish">Peru estufado</div>
+              <hr>
+              <div class="price">9,50 €</div>
+              <div class="inc">inclui sopa, prato, bebida e café</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="cap">E. Impressão<small style="max-width:none">Pré-visualização em A4 para as capas das mesas. Os teus templates atuais entram aqui.</small></div>
+  </div>
+
+</section>
+</body>
+</html>
