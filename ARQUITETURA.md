@@ -168,6 +168,7 @@ arcadas/
 | Sala | Mesas | Grelha com as mesas abertas destacadas e o aviso "aberta desde ontem"; lista "Fechadas hoje", para reabrir |
 | Sala | Mesa | Contador de direitos; cafés e sopas com − / +; botões Pratos, Bebidas, Sobremesas, Pedidos, Conta, Dividir, Mudar mesa |
 | Sala | Pratos | Separadores Entradas · Diárias (ou Domingo) · Lista; formatos; notas |
+| Sala | Bebidas | A lista de bebidas por categoria (Águas, Refrigerantes, Cervejas, Vinhos da casa, Vinhos de rótulo…), com pesquisa; na folha "Bebida da diária", as incluídas aparecem primeiro |
 | Sala | Confirmar | Tudo o que vai ser enviado, com Incluído / Extra marcados |
 | Sala | Pedidos | Pedidos enviados, estado da cozinha, cancelar conforme as regras |
 | Sala | Conta | Pratos, Incluído nas diárias, Extra, total informativo; Fechar mesa |
@@ -283,6 +284,7 @@ categorias (
 
 itens (
   id              bigint identity primary key,
+  codigo          text unique,                    -- opcional: código interno ou EAN (armazém, mais tarde)
   nome            text not null,
   nome_curto      text,                           -- nos talões ("Bac. à casa"); null = nome
   descricao       text,
@@ -437,11 +439,22 @@ templates (
 | `estado` e `numero_do_dia` podem ficar vazios | Envios sem comida não criam talão. |
 | `nome_curto` em itens e formatos, `formatos.ativo` | Talões curtos; formatos usados não se apagam. |
 | Papel `admin` | Três apps. |
+| `itens.codigo` (opcional) | Ligação futura ao software de armazém (código interno ou EAN). |
 | Tipos `entrada` e `outro` | As entradas, o couvert e os acompanhamentos extra. |
 | `dias_regime` | Feriados com os pratos de domingo. |
 | `contas_mesa.juntada_a` | Juntar mesas sem perder o rasto. |
 | `pessoas_conta`, `atribuicoes`, `atribuicao_pessoas` | Dividir a conta por itens, incluindo itens partilhados. |
 | `contadores_dia`, `config_diaria.id` booleano, chave estrangeira composta formato/item | Numeração sem números repetidos; linha única; integridade. |
+
+### Preparado para um futuro software de armazém
+
+O armazém fica para depois, mas o que se faz agora já lhe serve de base:
+
+- **O catálogo de itens é a fonte única.** Cada bebida, prato, entrada e sobremesa é um item com um id que nunca muda. Os itens usados desativam-se e nunca se apagam. O campo `codigo` (opcional) pode guardar o código interno ou o EAN da garrafa.
+- **Cada venda fica registada linha a linha:** item, formato, quantidade, cancelamentos e dia. É exatamente o que um armazém precisa para dar saída de stock.
+- **A ligação ao stock faz-se por formato.** Uma Água 0,5 L e uma Água 1,5 L são produtos de armazém diferentes. Uma Coca-Cola vendida tira 1 lata. Um prato tira os ingredientes da sua ficha técnica.
+- **O que fica para esse software, e não se faz agora:** produtos de armazém (o que se compra: garrafas, grades, quilos), a ligação formato → produtos, entradas de stock e inventários.
+- **Recomendação:** o armazém usa a mesma base de dados, num esquema próprio (`armazem`). Lê os `itens` e as vendas desta app. Nada do que se constrói agora tem de mudar para isso.
 
 ---
 
@@ -803,7 +816,8 @@ Os templates são componentes React em `src/templates/`, ligados à tabela `temp
 | 13 | Mesas | O iPhone vê, abre e fecha todas as mesas |
 | 14 | "Hoje" | No iPad da cozinha e no PC |
 | 15 | Relatórios | Os quatro propostos (mais vendidos, diárias, por dia, direitos), exportáveis em **CSV e PDF** |
-| 16 | Bebidas da diária | Contam **sumos, águas, cervejas e vinhos da casa**. Os vinhos de rótulo, a cerveja preta, a Bohemia 1906 e afins continuam sempre extra, como no pedido original. Cada bebida tem o seu interruptor na Gestão |
+| 16 | Bebidas da diária | Há uma **lista de bebidas item a item** (Coca-Cola, Sumol, águas, cervejas, vinhos…). Cada uma tem o seu interruptor "conta como bebida da diária": umas estão incluídas e outras não. Ponto de partida: contam os refrigerantes e sumos, as águas, as cervejas e os vinhos da casa; os vinhos de rótulo, a cerveja preta, a Bohemia 1906 e afins são sempre extra |
+| 17 | Armazém | Mais tarde, a mesma forma de trabalhar por itens vai servir para um software de gestão de armazém. Agora faz-se primeiro a gestão da operação, deixando o catálogo e as vendas preparados para isso (secção 3) |
 
 ### Riscos
 
